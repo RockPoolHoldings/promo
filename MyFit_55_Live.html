@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyFit 5.5 Live — Plans & Pricing</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: #ffffff; display: flex; justify-content: center; padding: 2rem 1rem 3rem; min-height: 100vh; }
+.page { width: 100%; max-width: 480px; }
+
+/* HEADER */
+.page-header { text-align: center; margin-bottom: 1.75rem; }
+.page-header .sale-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #FF4D6D, #FF8C42);
+  color: #fff; font-size: 13px; font-weight: 800;
+  padding: 6px 20px; border-radius: 20px;
+  letter-spacing: 0.5px; margin-bottom: 12px;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.page-header h1 { font-size: 26px; font-weight: 800; color: #7B6EF6; line-height: 1.2; margin-bottom: 8px; }
+.page-header p { font-size: 13px; color: #666; line-height: 1.6; max-width: 340px; margin: 0 auto; }
+
+/* TOP TABS */
+.top-tabs { display: flex; background: #F5F3FF; border-radius: 30px; padding: 4px; gap: 4px; margin-bottom: 1.75rem; }
+.top-tab { flex: 1; padding: 11px 8px; border-radius: 26px; border: none; background: transparent; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #aaa; transition: all 0.2s; text-align: center; }
+.top-tab.active { background: #7B6EF6; color: #fff; }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* SLIDER */
+.slider-wrap { margin-bottom: 1.75rem; background: #ffffff; border-radius: 16px; padding: 16px 18px; border: 1px solid #f0f0f0; }
+.slider-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.slider-row .s-label { font-size: 13px; color: #888; font-weight: 500; }
+.slider-row .s-val { font-size: 18px; font-weight: 700; color: #1A1A2E; }
+input[type=range] { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; outline: none; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #F0AADD, #9B7FE8); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.15); cursor: pointer; }
+.ticks { display: flex; justify-content: space-between; margin-top: 8px; }
+.ticks span { font-size: 11px; color: #aaa; font-weight: 500; }
+
+/* CARD */
+.card { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 32px rgba(123,110,246,0.15); }
+.card-hero { background: linear-gradient(135deg, #7B6EF6, #9B7FE8); padding: 1.75rem 1.5rem 1.5rem; text-align: center; }
+.hero-eyebrow { font-size: 11px; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; margin-bottom: 10px; }
+.hero-price-row { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-bottom: 6px; }
+.hero-was { font-size: 24px; font-weight: 700; color: rgba(255,255,255,0.35); text-decoration: line-through; }
+.hero-now { font-size: 64px; font-weight: 800; color: #fff; line-height: 1; }
+.hero-now .dec { font-size: 28px; }
+.hero-sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+.card-body { padding: 1.25rem; }
+
+.trial-block { background: #ffffff; border: 1px solid #f0f0f0; border-radius: 16px; padding: 1.25rem; text-align: center; margin-bottom: 1.25rem; }
+.tb-eyebrow { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; margin-bottom: 8px; }
+.tb-badge { display: inline-block; background: linear-gradient(135deg, #F47820, #E85D20); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 16px; border-radius: 20px; margin-bottom: 10px; }
+.trial-price-row { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin-bottom: 4px; }
+.trial-was { font-size: 20px; font-weight: 700; color: #ccc; text-decoration: line-through; }
+.trial-now { font-size: 48px; font-weight: 800; color: #7B6EF6; line-height: 1; }
+.trial-now .dec { font-size: 22px; }
+.trial-sub { font-size: 12px; color: #aaa; margin-top: 2px; }
+
+.details { margin-bottom: 1.25rem; }
+.detail-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #F3EEFF; }
+.detail-row:last-child { border-bottom: none; }
+.dl { font-size: 13px; color: #888; }
+.dv { font-size: 13px; font-weight: 600; color: #1A1A2E; }
+.dv.purple { color: #7B6EF6; }
+.dv.green { color: #2e7d32; }
+
+.billing-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 11px 0; background: transparent; border: none; border-top: 1.5px solid #F3EEFF; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; }
+.bt-label { font-size: 13px; color: #888; font-weight: 500; }
+.bt-arrow { font-size: 11px; color: #ccc; transition: transform 0.2s; }
+.billing-btn.open .bt-arrow { transform: rotate(180deg); }
+.billing-body { overflow: hidden; max-height: 0; transition: max-height 0.3s ease; }
+.billing-body.open { max-height: 280px; }
+.bb-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0 9px 4px; border-bottom: 1px solid #F8F5FF; }
+.bb-row:last-child { border-bottom: none; }
+.bb-left { display: flex; align-items: center; gap: 10px; }
+.bb-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.bb-dot.trial { background: #E87DC8; }
+.bb-dot.recurring { background: #ccc; }
+.bb-label { font-size: 13px; color: #1A1A2E; font-weight: 500; }
+.bb-date { font-size: 11px; color: #aaa; display: block; margin-top: 1px; }
+.bb-right { text-align: right; }
+.bb-price { font-size: 13px; font-weight: 700; color: #1A1A2E; }
+.bb-sub { font-size: 11px; color: #aaa; }
+
+.btn-join { width: 100%; padding: 15px; border-radius: 30px; border: none; background: #7B6EF6; color: #fff; font-size: 15px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; margin-bottom: 10px; transition: all 0.2s; }
+.btn-join:hover { background: #6356d4; }
+
+.footnotes { text-align: center; margin-top: 18px; }
+.footnotes p { font-size: 11px; color: #aaa; font-style: italic; line-height: 1.9; }
+
+/* ── CREDIT PACKAGE — combined display ── */
+.sale-intro { text-align: center; margin-bottom: 1.5rem; }
+.sale-intro .sale-pill {
+  display: inline-block;
+  background: linear-gradient(135deg, #FF4D6D, #FF8C42);
+  color: #fff; font-size: 13px; font-weight: 800;
+  padding: 6px 20px; border-radius: 20px; margin-bottom: 10px;
+}
+.sale-intro p { font-size: 13px; color: #888; line-height: 1.6; }
+
+/* Combined card */
+.combo-card { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 32px rgba(123,110,246,0.15); margin-bottom: 1.5rem; }
+
+/* Toggle between the two packages */
+.pkg-toggle { display: flex; background: #F5F3FF; border-radius: 30px; padding: 4px; gap: 4px; margin-bottom: 0; }
+.pkg-tab { flex: 1; padding: 11px 8px; border-radius: 26px; border: none; background: transparent; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; color: #aaa; transition: all 0.2s; text-align: center; }
+.pkg-tab.active { background: #7B6EF6; color: #fff; }
+.pkg-tab .pt-name { font-size: 14px; font-weight: 700; }
+.pkg-tab .pt-sub { font-size: 11px; margin-top: 2px; opacity: 0.8; }
+
+.pkg-hero { background: linear-gradient(135deg, #7B6EF6, #9B7FE8); padding: 1.5rem; text-align: center; }
+.pkg-hero .sale-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, #FF4D6D, #FF8C42);
+  color: #fff; font-size: 11px; font-weight: 800;
+  padding: 4px 14px; border-radius: 20px; margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+.pkg-hero .hero-eyebrow { font-size: 11px; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; margin-bottom: 8px; }
+.pkg-hero .hero-price-row { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-bottom: 4px; }
+.pkg-hero .hero-was { font-size: 24px; font-weight: 700; color: rgba(255,255,255,0.35); text-decoration: line-through; }
+.pkg-hero .hero-now { font-size: 64px; font-weight: 800; color: #fff; line-height: 1; }
+.pkg-hero .hero-sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+
+.pkg-body { padding: 1.25rem; }
+
+/* Total cost block */
+.total-block { background: #F8F5FF; border: 1px solid #E8E0FF; border-radius: 14px; padding: 1.1rem; text-align: center; margin-bottom: 1.25rem; }
+.total-block .tb-eyebrow { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; margin-bottom: 6px; }
+.total-block .total-row { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin-bottom: 2px; }
+.total-block .total-was { font-size: 18px; font-weight: 700; color: #ccc; text-decoration: line-through; }
+.total-block .total-now { font-size: 40px; font-weight: 800; color: #7B6EF6; line-height: 1; }
+.total-block .total-sub { font-size: 12px; color: #aaa; }
+
+.pkg-btn { width: 100%; padding: 14px; border-radius: 30px; border: none; background: #7B6EF6; color: #fff; font-size: 15px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; transition: all 0.2s; }
+.pkg-btn:hover { background: #6356d4; }
+
+.compare-note { background: #F0EBFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 10px; margin-top: 1rem; }
+.compare-note p { font-size: 12px; color: #5B4FD4; line-height: 1.65; font-weight: 500; }
+.compare-note a { color: #7B6EF6; font-weight: 700; text-decoration: none; }
+
+/* BENEFITS */
+.benefits-section { margin: 1.25rem 0 0; }
+.benefits-title {
+  font-size: 11px; font-weight: 700; color: #aaa;
+  text-transform: uppercase; letter-spacing: 1px;
+  border-top: 1.5px solid #F3EEFF;
+  padding-top: 14px; margin-bottom: 4px;
+}
+.benefit-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid #F3EEFF;
+}
+.benefit-item:last-child { border-bottom: none; }
+.benefit-icon {
+  width: 32px; height: 32px; border-radius: 10px;
+  background: #F0EBFF; color: #7B6EF6;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.benefit-text .bt-title { font-size: 13px; font-weight: 700; color: #1A1A2E; margin-bottom: 2px; }
+.benefit-text .bt-desc { font-size: 12px; color: #888; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="page-header">
+    <h1>Pick Your Promo</h1>
+    <p>Limited time offers across all plans. Start your journey today.</p>
+  </div>
+
+  <!-- TOP TABS -->
+  <div class="top-tabs">
+    <button class="top-tab active" onclick="switchTab('membership', this)">Membership</button>
+    <button class="top-tab" onclick="switchTab('credits', this)">Credit Package</button>
+  </div>
+
+  <!-- ══════════════════════════════ -->
+  <!-- MEMBERSHIP — month to month   -->
+  <!-- ══════════════════════════════ -->
+  <div class="tab-panel active" id="panel-membership">
+
+    <div class="slider-wrap">
+      <div class="slider-row">
+        <span class="s-label">Credits per week</span>
+        <span class="s-val" id="s-val">60 credits/wk</span>
+      </div>
+      <input type="range" min="30" max="90" step="10" value="60" id="slider" oninput="update()">
+      <div class="ticks">
+        <span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hero">
+        <div class="hero-eyebrow">Price per class</div>
+        <div class="hero-price-row">
+          <span class="hero-now" id="h-now"></span>
+        </div>
+        <div class="hero-sub" id="h-sub"></div>
+      </div>
+      <div class="card-body">
+        <div class="trial-block">
+          <div class="tb-eyebrow">Your first trial month</div>
+          <div class="tb-badge">50% off your first month</div>
+          <div class="trial-price-row">
+            <span class="trial-was" id="t-was"></span>
+            <span class="trial-now" id="t-now"></span>
+          </div>
+          <div class="trial-sub" id="trial-sub"></div>
+        </div>
+
+        <div class="details">
+          <div class="detail-row"><span class="dl">Monthly rate (from month 2)</span><span class="dv purple" id="d-regular"></span></div>
+          <div class="detail-row"><span class="dl">Credits per month</span><span class="dv" id="d-credits"></span></div>
+          <div class="detail-row"><span class="dl">Classes per month</span><span class="dv" id="d-classes"></span></div>
+          <div class="detail-row"><span class="dl">Commitment</span><span class="dv">Monthly · cancel anytime</span></div>
+        </div>
+
+        <button class="billing-btn" id="billing-btn" onclick="toggleBilling()">
+          <span class="bt-label">View billing breakdown</span>
+          <span class="bt-arrow">▼</span>
+        </button>
+        <div class="billing-body" id="billing-body"></div>
+
+      </div>
+    </div>
+
+    <div class="footnotes">
+      <p>*1 Class = 30 Credits as a reference</p>
+      <p>*All prices are subjected to 8% SST</p>
+      <p>*1 month is equivalent to 4 weeks billing cycle</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ -->
+  <!-- CREDIT PACKAGE — 5.5 SALE     -->
+  <!-- ══════════════════════════════ -->
+  <div class="tab-panel" id="panel-credits">
+
+    <div class="sale-intro">
+      <div class="sale-pill">🎉 5.5 Sale — Limited Time</div>
+      <p>One-time credit bundles. No monthly commitment. Use at any MyFit studio.</p>
+    </div>
+
+    <!-- COMBINED CARD -->
+    <div class="combo-card">
+
+      <!-- Package selector -->
+      <div style="padding:14px 14px 10px">
+        <div class="pkg-toggle">
+          <button class="pkg-tab active" onclick="setPkg('starter', this)">
+            <div class="pt-name">300 Credits</div>
+            <div class="pt-sub">10 classes</div>
+          </button>
+          <button class="pkg-tab" onclick="setPkg('value', this)">
+            <div class="pt-name">600 Credits</div>
+            <div class="pt-sub">20 classes</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <div class="pkg-hero">
+        <div class="hero-eyebrow">Price per class</div>
+        <div class="hero-price-row">
+          <span class="hero-was" id="pkg-was" style="display:none">RM60</span>
+          <span class="hero-now" id="pkg-now">RM40</span>
+        </div>
+        <div class="hero-sub" id="pkg-sub">300 credits · 10 classes · 2 months validity</div>
+      </div>
+
+      <div class="pkg-body">
+        <!-- Total block -->
+        <div class="total-block">
+          <div class="tb-eyebrow">Total you pay today</div>
+          <div class="total-row">
+            <span class="total-was" id="pkg-total-was" style="display:none">RM600</span>
+            <span class="total-now" id="pkg-total-now">RM400</span>
+          </div>
+          <div class="total-sub" id="pkg-total-sub">10 classes × RM40 · one-time payment</div>
+        </div>
+
+        <!-- Detail rows -->
+        <div class="details">
+          <div class="detail-row"><span class="dl">Total credits</span><span class="dv" id="pkg-credits">300 credits</span></div>
+          <div class="detail-row"><span class="dl">Total classes</span><span class="dv" id="pkg-classes">~10 classes</span></div>
+          <div class="detail-row"><span class="dl">Validity</span><span class="dv" id="pkg-validity">2 months from purchase</span></div>
+          <div class="detail-row"><span class="dl">Sharable</span><span class="dv" style="color:#C0392B">No — 1 person only</span></div>
+          <div class="detail-row"><span class="dl">Commitment</span><span class="dv">None · one-time payment</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="compare-note">
+      <p>💡 Going regularly? A <strong>monthly membership</strong> works out cheaper per class with no expiry. <a href="#" onclick="switchToMembership(); return false;">See membership →</a></p>
+    </div>
+
+    <div class="footnotes" style="margin-top:1.25rem">
+      <p>*1 Class = 30 Credits as a reference</p>
+      <p>*All prices are subjected to 8% SST</p>
+      <p>*Unused credits expire at end of validity period</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ── MEMBERSHIP ── */
+const plans = {
+  30: { perClass: 30,   monthly: 120 },
+  40: { perClass: 30,   monthly: 160 },
+  50: { perClass: 30,   monthly: 200 },
+  60: { perClass: 24,   monthly: 192 },
+  70: { perClass: 24,   monthly: 224 },
+  80: { perClass: 24,   monthly: 256 },
+  90: { perClass: 22.5, monthly: 270 },
+};
+let billingOpen = false;
+
+function fmt(n) {
+  const r = Math.round(n * 10) / 10;
+  return 'RM' + (r % 1 === 0 ? r.toFixed(0) : r.toFixed(1));
+}
+function fmtHero(n) {
+  const r = Math.round(n * 10) / 10;
+  const whole = Math.floor(r);
+  const dec = Math.round((r - whole) * 10);
+  return dec === 0 ? whole : whole + '<span class="dec">.' + dec + '</span>';
+}
+function addMonths(d, n) { const x = new Date(d); x.setMonth(x.getMonth() + n); return x; }
+function fmtDate(d) { return d.toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+function buildBilling(monthly, trial) {
+  const today = new Date();
+  return [
+    { dot: 'trial',     label: 'Trial month', sub: '50% off',         date: fmtDate(today),                            price: fmt(trial) },
+    { dot: 'recurring', label: 'Month 1+',    sub: 'Monthly autopay', date: fmtDate(addMonths(today, 1)) + ' onwards', price: fmt(monthly) + '/mo' },
+  ].map(r => `
+    <div class="bb-row">
+      <div class="bb-left">
+        <div class="bb-dot ${r.dot}"></div>
+        <div class="bb-label">${r.label}<span class="bb-date">${r.date}</span></div>
+      </div>
+      <div class="bb-right">
+        <div class="bb-price">${r.price}</div>
+        <div class="bb-sub">${r.sub}</div>
+      </div>
+    </div>`).join('');
+}
+
+function updateSlider() {
+  const s = document.getElementById('slider');
+  const pct = ((s.value - s.min) / (s.max - s.min)) * 100;
+  s.style.background = `linear-gradient(to right, #7B6EF6 ${pct}%, #ddd ${pct}%)`;
+}
+
+function update() {
+  const wk = parseInt(document.getElementById('slider').value);
+  const p = plans[wk];
+  const monthly = p.monthly;
+  const trial = monthly * 0.5;
+  const moCredits = wk * 4;
+  const classes = Math.floor(moCredits / 30);
+  const rem = moCredits - classes * 30;
+
+  document.getElementById('s-val').textContent = wk + ' credits/wk';
+  updateSlider();
+
+  document.getElementById('h-now').innerHTML = 'RM' + fmtHero(p.perClass);
+  document.getElementById('h-sub').textContent = wk + ' credits/wk · 1 class = 30 credits';
+  document.getElementById('t-was').textContent = fmt(monthly);
+  document.getElementById('t-now').innerHTML = 'RM' + fmtHero(trial);
+  document.getElementById('trial-sub').textContent = 'then ' + fmt(monthly) + '/mo · cancel anytime';
+  document.getElementById('d-regular').textContent = fmt(monthly) + '/mo';
+  document.getElementById('d-credits').textContent = moCredits + ' credits';
+  document.getElementById('d-classes').textContent = '~' + classes + ' classes' + (rem > 0 ? ' · ' + rem + ' credits left' : '');
+  document.getElementById('billing-body').innerHTML = buildBilling(monthly, trial);
+}
+
+function toggleBilling() {
+  billingOpen = !billingOpen;
+  document.getElementById('billing-btn').classList.toggle('open', billingOpen);
+  document.getElementById('billing-body').classList.toggle('open', billingOpen);
+}
+
+/* ── CREDIT PACKAGE ── */
+const pkgs = {
+  starter: {
+    perClass: 40, originalPerClass: 60,
+    total: 400, originalTotal: 600,
+    credits: 300, classes: 10,
+    validity: '2 months from purchase',
+    label: '300 Credit Package',
+    sub: '300 credits · 10 classes · 2 months validity',
+    totalSub: '10 classes × RM40 · one-time payment',
+    totalWas: 'RM600',
+  },
+  value: {
+    perClass: 30, originalPerClass: 60,
+    total: 600, originalTotal: 1200,
+    credits: 600, classes: 20,
+    validity: '6 months from purchase',
+    label: '600 Credit Package',
+    sub: '600 credits · 20 classes · 6 months validity',
+    totalSub: '20 classes × RM30 · one-time payment',
+    totalWas: 'RM1,200',
+  },
+};
+let currentPkg = 'starter';
+
+function setPkg(pkg, btn) {
+  currentPkg = pkg;
+  document.querySelectorAll('.pkg-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPkg();
+}
+
+function renderPkg() {
+  const p = pkgs[currentPkg];
+  document.getElementById('pkg-was').style.display = 'none';
+  document.getElementById('pkg-now').innerHTML = 'RM' + fmtHero(p.perClass);
+  document.getElementById('pkg-sub').textContent = p.sub;
+  document.getElementById('pkg-total-was').style.display = 'none';
+  document.getElementById('pkg-total-now').textContent = 'RM' + p.total.toLocaleString();
+  document.getElementById('pkg-total-sub').textContent = p.totalSub;
+  document.getElementById('pkg-credits').textContent = p.credits + ' credits';
+  document.getElementById('pkg-classes').textContent = '~' + p.classes + ' classes';
+  document.getElementById('pkg-validity').textContent = p.validity;
+  const btn = document.getElementById('pkg-btn');
+  if (btn) btn.textContent = 'Buy ' + p.label + ' →';
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.top-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+function switchToMembership() {
+  switchTab('membership', document.querySelectorAll('.top-tab')[0]);
+}
+
+update();
+renderPkg();
+</script>
+</body>
+</html>
